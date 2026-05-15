@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Spam Classifier</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero-panel" aria-labelledby="page-title">
+            <nav class="topbar" aria-label="Application">
+                <div class="brand">
+                    <span class="brand-mark" aria-hidden="true">S</span>
+                    <span>SpamGuard</span>
+                </div>
+                <span class="status-pill">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    Model online
+                </span>
+            </nav>
+
+            <div class="hero-grid">
+                <div class="intro">
+                    <p class="eyebrow">FastAPI ML Classifier</p>
+                    <h1 id="page-title">Detect spam messages of your inbox.</h1>
+                    <p class="subtext">
+                        Paste an SMS message and get an instant prediction from your trained machine learning model.
+                    </p>
+
+                    <div class="metric-row" aria-label="Classifier highlights">
+                        <div>
+                            <strong>2-way</strong>
+                            <span>Spam or ham</span>
+                        </div>
+                        <div>
+                            <strong>Live</strong>
+                            <span>API backed</span>
+                        </div>
+                        <div>
+                            <strong>Clean</strong>
+                            <span>Text pipeline</span>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="classifier-card" aria-label="Message classifier">
+                    <form id="prediction-form" class="prediction-form">
+                        <div class="field-header">
+                            <label for="message">Message text</label>
+                            <span id="char-count">0 characters</span>
+                        </div>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="8"
+                            placeholder="Example: Congratulations! You have won a free prize. Call now to claim..."
+                            required
+                        ></textarea>
+                        <div class="actions">
+                            <button type="button" class="ghost-button" id="sample-button">Use sample</button>
+                            <button type="submit" class="primary-button" id="predict-button">Analyze message</button>
+                        </div>
+                    </form>
+
+                    <div class="result-panel" id="result-panel" data-state="idle" aria-live="polite">
+                        <div class="result-icon" aria-hidden="true">?</div>
+                        <div>
+                            <p class="result-label">Awaiting message</p>
+                            <h2 id="result-title">Ready to classify</h2>
+                            <p id="result-copy">Your result will appear here after analysis.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
